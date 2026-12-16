@@ -1,0 +1,9 @@
+{
+  "name": "Schumann PLL Analog Harmonizer",
+  "description": "Emulação digital fidedigna do pedal Schumann Electronics PLL baseada no modelo de estado-espaço e lógica CMOS (DAFx24).",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
