@@ -1,0 +1,1366 @@
+{
+  "generatedAt": "2026-12-17T21:52:15.784Z",
+  "sampleRate": 48000,
+  "auditBenchmark": [
+    {
+      "multiplierSetting": 2,
+      "dividerSetting": 6,
+      "expectedMultHz": 220,
+      "expectedDivHz": 36.666666666666664,
+      "square": {
+        "dspFreqHz": 110.0000046237309,
+        "dspDutyCycle": 0.4999001086106476,
+        "dspStdDevHz": 0.009979629826200705,
+        "workletFreqHz": 110.0000046237309,
+        "workletDutyCycle": 0.4999001086106476,
+        "workletStdDevHz": 0.009979629826200705,
+        "vcoFreqHz": 120.05412900138593
+      },
+      "multiplier": {
+        "dspFreqHz": 219.97441853297514,
+        "dspDutyCycle": 0.5217107765489896,
+        "dspStdDevHz": 11.33484623393054,
+        "workletFreqHz": 219.97441853297514,
+        "workletDutyCycle": 0.5217107765489896,
+        "workletStdDevHz": 11.33484623393054,
+        "vcoFreqHz": 120.05412900138593
+      },
+      "divider": {
+        "dspFreqHz": 36.66667977040855,
+        "dspDutyCycle": 0.9567196175553979,
+        "dspStdDevHz": 0.002443058586050638,
+        "workletFreqHz": 36.66667977040855,
+        "workletDutyCycle": 0.9567196175553979,
+        "workletStdDevHz": 0.002443058586050638,
+        "vcoFreqHz": 120.05412900138593
+      },
+      "multRelError": 0.00011627939556756349,
+      "divRelError": 3.5737477869123394e-7,
+      "dspMixStats": {
+        "peak": 0.5173554420471191,
+        "min": -0.5173554420471191,
+        "max": 0.43741855025291443,
+        "rms": 0.09296966090610762,
+        "dcMean": 0.00005064089239021996,
+        "clippingRatio": 0,
+        "crestFactor": 5.564777121964652,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "workletMixStats": {
+        "peak": 0.5173554420471191,
+        "min": -0.5173554420471191,
+        "max": 0.43741855025291443,
+        "rms": 0.09296966090610762,
+        "dcMean": 0.00005064089239021996,
+        "clippingRatio": 0,
+        "crestFactor": 5.564777121964652,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "workletLastTelemetry": {
+        "inputVoltage": -0.13712824285030364,
+        "preampOutVoltage": 0.9279577548607806,
+        "saturatedVoltage": 11.85,
+        "sigInDigital": 1,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": 1,
+        "pfdVcontrol": 11.85,
+        "pfdHiZ": true,
+        "vcoInVoltage": 0.05387543832859203,
+        "vcoFrequencyHz": 133.66455287605865,
+        "isPhaseLocked": true,
+        "finalOutputVoltage": -0.024235676371682474,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 109.99823334835858,
+        "multiplierFrequencyEstimateHz": 221.43810394667653,
+        "dividerFrequencyEstimateHz": 36.66659382628628,
+        "lockConfidence": 0.9713094139428079,
+        "lockState": "locked"
+      }
+    },
+    {
+      "multiplierSetting": 4,
+      "dividerSetting": 6,
+      "expectedMultHz": 440,
+      "expectedDivHz": 73.33333333333333,
+      "square": {
+        "dspFreqHz": 110.0000046237309,
+        "dspDutyCycle": 0.4999001086106476,
+        "dspStdDevHz": 0.009979629826200705,
+        "workletFreqHz": 110.0000046237309,
+        "workletDutyCycle": 0.4999001086106476,
+        "workletStdDevHz": 0.009979629826200705,
+        "vcoFreqHz": 252.5579103496125
+      },
+      "multiplier": {
+        "dspFreqHz": 440.43482448360976,
+        "dspDutyCycle": 0.48608818884121385,
+        "dspStdDevHz": 613.2642114198227,
+        "workletFreqHz": 440.43482448360976,
+        "workletDutyCycle": 0.48608818884121385,
+        "workletStdDevHz": 613.2642114198227,
+        "vcoFreqHz": 252.5579103496125
+      },
+      "divider": {
+        "dspFreqHz": 73.3333475633923,
+        "dspDutyCycle": 0.8201045755419201,
+        "dspStdDevHz": 19.51018735015075,
+        "workletFreqHz": 73.3333475633923,
+        "workletDutyCycle": 0.8201045755419201,
+        "workletStdDevHz": 19.51018735015075,
+        "vcoFreqHz": 252.5579103496125
+      },
+      "multRelError": 0.0009882374627494528,
+      "divRelError": 1.9404625862503882e-7,
+      "dspMixStats": {
+        "peak": 0.5159425735473633,
+        "min": -0.5159425735473633,
+        "max": 0.494232177734375,
+        "rms": 0.2991828331066866,
+        "dcMean": 0.00009490632055482883,
+        "clippingRatio": 0,
+        "crestFactor": 1.724505942369299,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "workletMixStats": {
+        "peak": 0.5159425735473633,
+        "min": -0.5159425735473633,
+        "max": 0.494232177734375,
+        "rms": 0.2991828331066866,
+        "dcMean": 0.00009490632055482883,
+        "clippingRatio": 0,
+        "crestFactor": 1.724505942369299,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "workletLastTelemetry": {
+        "inputVoltage": -0.13712824285030364,
+        "preampOutVoltage": 0.9279577548607806,
+        "saturatedVoltage": 11.85,
+        "sigInDigital": 1,
+        "vcoOutDigital": 0,
+        "multDigital": 1,
+        "divDigital": 1,
+        "pfdVcontrol": 11.85,
+        "pfdHiZ": false,
+        "vcoInVoltage": 0.6710344325642471,
+        "vcoFrequencyHz": 1664.8313252894486,
+        "isPhaseLocked": true,
+        "finalOutputVoltage": 0.0319504403652182,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 109.99823334835858,
+        "multiplierFrequencyEstimateHz": 385.60973907829595,
+        "dividerFrequencyEstimateHz": 75.98635665373702,
+        "lockConfidence": 0.9446927339252336,
+        "lockState": "locked"
+      }
+    },
+    {
+      "multiplierSetting": 6,
+      "dividerSetting": 6,
+      "expectedMultHz": 660,
+      "expectedDivHz": 110,
+      "square": {
+        "dspFreqHz": 110.0000046237309,
+        "dspDutyCycle": 0.4999001086106476,
+        "dspStdDevHz": 0.009979629826200705,
+        "workletFreqHz": 110.0000046237309,
+        "workletDutyCycle": 0.4999001086106476,
+        "workletStdDevHz": 0.009979629826200705,
+        "vcoFreqHz": 397.4897756427019
+      },
+      "multiplier": {
+        "dspFreqHz": 660.3599241552735,
+        "dspDutyCycle": 0.47237530159805036,
+        "dspStdDevHz": 685.0080037702797,
+        "workletFreqHz": 660.3599241552735,
+        "workletDutyCycle": 0.47237530159805036,
+        "workletStdDevHz": 685.0080037702797,
+        "vcoFreqHz": 397.4897756427019
+      },
+      "divider": {
+        "dspFreqHz": 109.99998810417692,
+        "dspDutyCycle": 0.6877207291887952,
+        "dspStdDevHz": 0.059084617096666944,
+        "workletFreqHz": 109.99998810417692,
+        "workletDutyCycle": 0.6877207291887952,
+        "workletStdDevHz": 0.059084617096666944,
+        "vcoFreqHz": 397.4897756427019
+      },
+      "multRelError": 0.0005453396292022138,
+      "divRelError": 1.081438461689934e-7,
+      "dspMixStats": {
+        "peak": 0.5474629402160645,
+        "min": -0.42048490047454834,
+        "max": 0.5474629402160645,
+        "rms": 0.33990270295033254,
+        "dcMean": -3.198075428372249e-7,
+        "clippingRatio": 0,
+        "crestFactor": 1.610646033303422,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "workletMixStats": {
+        "peak": 0.5474629402160645,
+        "min": -0.42048490047454834,
+        "max": 0.5474629402160645,
+        "rms": 0.33990270295033254,
+        "dcMean": -3.198075428372249e-7,
+        "clippingRatio": 0,
+        "crestFactor": 1.610646033303422,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "workletLastTelemetry": {
+        "inputVoltage": -0.13712824285030364,
+        "preampOutVoltage": 0.9279577548607806,
+        "saturatedVoltage": 11.85,
+        "sigInDigital": 1,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": 1,
+        "pfdVcontrol": 11.85,
+        "pfdHiZ": false,
+        "vcoInVoltage": 0.7150512975376331,
+        "vcoFrequencyHz": 1774.0368326263806,
+        "isPhaseLocked": true,
+        "finalOutputVoltage": 0.08380418943037836,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 109.99823334835858,
+        "multiplierFrequencyEstimateHz": 624.7001165183652,
+        "dividerFrequencyEstimateHz": 109.98947318381684,
+        "lockConfidence": 0.9210210512929021,
+        "lockState": "locked"
+      }
+    },
+    {
+      "multiplierSetting": 8,
+      "dividerSetting": 6,
+      "expectedMultHz": 880,
+      "expectedDivHz": 146.66666666666666,
+      "square": {
+        "dspFreqHz": 110.0000046237309,
+        "dspDutyCycle": 0.4999001086106476,
+        "dspStdDevHz": 0.009979629826200705,
+        "workletFreqHz": 110.0000046237309,
+        "workletDutyCycle": 0.4999001086106476,
+        "workletStdDevHz": 0.009979629826200705,
+        "vcoFreqHz": 554.2228096578893
+      },
+      "multiplier": {
+        "dspFreqHz": 880.3161918666606,
+        "dspDutyCycle": 0.4805522432055662,
+        "dspStdDevHz": 759.1174268376377,
+        "workletFreqHz": 880.3161918666606,
+        "workletDutyCycle": 0.4805522432055662,
+        "workletStdDevHz": 759.1174268376377,
+        "vcoFreqHz": 554.2228096578893
+      },
+      "divider": {
+        "dspFreqHz": 146.66670236628372,
+        "dspDutyCycle": 0.8209901749174321,
+        "dspStdDevHz": 28.35034420800957,
+        "workletFreqHz": 146.66670236628372,
+        "workletDutyCycle": 0.8209901749174321,
+        "workletStdDevHz": 28.35034420800957,
+        "vcoFreqHz": 554.2228096578893
+      },
+      "multRelError": 0.0003593089393870163,
+      "divRelError": 2.434064799413963e-7,
+      "dspMixStats": {
+        "peak": 0.5127085447311401,
+        "min": -0.5127085447311401,
+        "max": 0.5042235851287842,
+        "rms": 0.2984949253190686,
+        "dcMean": 0.00010910983984202478,
+        "clippingRatio": 0,
+        "crestFactor": 1.7176457662826035,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "workletMixStats": {
+        "peak": 0.5127085447311401,
+        "min": -0.5127085447311401,
+        "max": 0.5042235851287842,
+        "rms": 0.2984949253190686,
+        "dcMean": 0.00010910983984202478,
+        "clippingRatio": 0,
+        "crestFactor": 1.7176457662826035,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "workletLastTelemetry": {
+        "inputVoltage": -0.13712824285030364,
+        "preampOutVoltage": 0.9279577548607806,
+        "saturatedVoltage": 11.85,
+        "sigInDigital": 1,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": 1,
+        "pfdVcontrol": 11.85,
+        "pfdHiZ": false,
+        "vcoInVoltage": 0.7627097720020561,
+        "vcoFrequencyHz": 1892.2771454232686,
+        "isPhaseLocked": true,
+        "finalOutputVoltage": 0.03142171669878135,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 109.99823334835858,
+        "multiplierFrequencyEstimateHz": 733.9035744910152,
+        "dividerFrequencyEstimateHz": 145.85927676084754,
+        "lockConfidence": 0.8986938167742693,
+        "lockState": "locked"
+      }
+    }
+  ],
+  "fig13Benchmark": {
+    "square": {
+      "dspFreqHz": 200,
+      "dspDutyCycle": 0.5000000000000001,
+      "dspStdDevHz": 3.4200599934031926e-13,
+      "workletFreqHz": 200,
+      "workletDutyCycle": 0.5000000000000001,
+      "workletStdDevHz": 3.4200599934031926e-13,
+      "vcoFreqHz": 483.8539433350944
+    },
+    "multiplier": {
+      "dspFreqHz": 800.0210091872674,
+      "dspDutyCycle": 0.472220821184856,
+      "dspStdDevHz": 572.3709536193908,
+      "workletFreqHz": 800.0210091872674,
+      "workletDutyCycle": 0.472220821184856,
+      "workletStdDevHz": 572.3709536193908,
+      "vcoFreqHz": 483.8539433350944
+    },
+    "divider": {
+      "dspFreqHz": 133.42842318611991,
+      "dspDutyCycle": 0.8205024213077727,
+      "dspStdDevHz": 26.596843199323086,
+      "workletFreqHz": 133.42842318611991,
+      "workletDutyCycle": 0.8205024213077727,
+      "workletStdDevHz": 26.596843199323086,
+      "vcoFreqHz": 483.8539433350944
+    },
+    "mixStats": {
+      "peak": 0.5062675476074219,
+      "min": -0.5062675476074219,
+      "max": 0.4978184401988983,
+      "rms": 0.267295995341431,
+      "dcMean": 0.00010529879308718175,
+      "clippingRatio": 0,
+      "crestFactor": 1.894033417750012,
+      "hasNaN": false,
+      "hasInfinity": false
+    },
+    "fftTopPeaks": [
+      {
+        "freqHz": 199.9879067287336,
+        "linearMagnitude": 0.22481021490788108,
+        "magnitudeDb": -12.96367918436053
+      },
+      {
+        "freqHz": 399.97617889661257,
+        "linearMagnitude": 0.1844876647858054,
+        "magnitudeDb": -14.680653326634737
+      },
+      {
+        "freqHz": 2200.0354770347053,
+        "linearMagnitude": 0.08575766209860429,
+        "magnitudeDb": -21.334541342092148
+      },
+      {
+        "freqHz": 133.32514018929905,
+        "linearMagnitude": 0.07123376571763491,
+        "magnitudeDb": -22.946281928169512
+      },
+      {
+        "freqHz": 1600.0120674116988,
+        "linearMagnitude": 0.0630339772381389,
+        "magnitudeDb": -24.00850578892272
+      },
+      {
+        "freqHz": 1800.03042816551,
+        "linearMagnitude": 0.06105162443926437,
+        "magnitudeDb": -24.286055520336774
+      },
+      {
+        "freqHz": 333.3134634442074,
+        "linearMagnitude": 0.05307573350200475,
+        "magnitudeDb": -25.502079904173076
+      },
+      {
+        "freqHz": 1199.9663742630883,
+        "linearMagnitude": 0.05242879230087544,
+        "magnitudeDb": -25.608602923202724
+      }
+    ],
+    "lockAcquisitionSec": 0.13333333333333333
+  },
+  "validationMatrix": {
+    "frequencies": [
+      {
+        "fInHz": 41.203,
+        "expectedMultHz": 164.812,
+        "measuredMultHz": 164.80302717622365,
+        "multRelError": 0.00005444278193554403,
+        "expectedDivHz": 27.468666666666667,
+        "measuredDivHz": 27.46879314578976,
+        "divRelError": 0.000004604487164516483,
+        "vcoFreqHz": 57.431431860188994
+      },
+      {
+        "fInHz": 55,
+        "expectedMultHz": 220,
+        "measuredMultHz": 220.91112785905364,
+        "multRelError": 0.004141490268425617,
+        "expectedDivHz": 36.666666666666664,
+        "measuredDivHz": 36.66669083554965,
+        "divRelError": 6.591513542017228e-7,
+        "vcoFreqHz": 119.67727400943663
+      },
+      {
+        "fInHz": 82.407,
+        "expectedMultHz": 329.628,
+        "measuredMultHz": 330.4233105900554,
+        "multRelError": 0.002412751920514665,
+        "expectedDivHz": 54.937999999999995,
+        "measuredDivHz": 54.93796248299362,
+        "divRelError": 6.828972000476864e-7,
+        "vcoFreqHz": 203.6179815756831
+      },
+      {
+        "fInHz": 110,
+        "expectedMultHz": 440,
+        "measuredMultHz": 440.8747818061418,
+        "multRelError": 0.0019881404685041172,
+        "expectedDivHz": 73.33333333333333,
+        "measuredDivHz": 73.33320486862061,
+        "divRelError": 0.0000017517915370423123,
+        "vcoFreqHz": 252.65580282755607
+      },
+      {
+        "fInHz": 146.832,
+        "expectedMultHz": 587.328,
+        "measuredMultHz": 586.4876255672867,
+        "multRelError": 0.0014308434685784558,
+        "expectedDivHz": 97.88799999999999,
+        "measuredDivHz": 98.10966338588624,
+        "divRelError": 0.002264459237968343,
+        "vcoFreqHz": 1702.0351759734685
+      },
+      {
+        "fInHz": 196,
+        "expectedMultHz": 784,
+        "measuredMultHz": 784.0414380605093,
+        "multRelError": 0.00005285466901700973,
+        "expectedDivHz": 130.66666666666666,
+        "measuredDivHz": 130.66693962835603,
+        "divRelError": 0.0000020889925207343973,
+        "vcoFreqHz": 473.23124976258134
+      },
+      {
+        "fInHz": 200,
+        "expectedMultHz": 800,
+        "measuredMultHz": 800.046272736142,
+        "multRelError": 0.00005784092017748321,
+        "expectedDivHz": 133.33333333333334,
+        "measuredDivHz": 133.33368873625997,
+        "divRelError": 0.000002665521949722915,
+        "vcoFreqHz": 483.9411425311813
+      },
+      {
+        "fInHz": 220,
+        "expectedMultHz": 880,
+        "measuredMultHz": 880.0572425958464,
+        "multRelError": 0.00006504840437096184,
+        "expectedDivHz": 146.66666666666666,
+        "measuredDivHz": 146.66687105341921,
+        "divRelError": 0.000001393546040162619,
+        "vcoFreqHz": 537.8385117950717
+      },
+      {
+        "fInHz": 329.628,
+        "expectedMultHz": 1318.512,
+        "measuredMultHz": 1319.2633648263666,
+        "multRelError": 0.0005698581631161685,
+        "expectedDivHz": 219.75199999999998,
+        "measuredDivHz": 219.88550601948108,
+        "divRelError": 0.0006075303955418086,
+        "vcoFreqHz": 823.0939535319894
+      },
+      {
+        "fInHz": 440,
+        "expectedMultHz": 1760,
+        "measuredMultHz": 1759.699877475702,
+        "multRelError": 0.00017052416153301341,
+        "expectedDivHz": 293.3333333333333,
+        "measuredDivHz": 293.3336256116139,
+        "divRelError": 9.96403229307093e-7,
+        "vcoFreqHz": 2505.9443161066206
+      },
+      {
+        "fInHz": 880,
+        "expectedMultHz": 3520,
+        "measuredMultHz": 3519.8990499552933,
+        "multRelError": 0.000028678989973488198,
+        "expectedDivHz": 586.6666666666666,
+        "measuredDivHz": 586.6657715907351,
+        "divRelError": 0.000001525697610625023,
+        "vcoFreqHz": 3933.4075991927866
+      }
+    ],
+    "configs": [
+      {
+        "M": 1,
+        "D": 2,
+        "expectedMultHz": 110,
+        "measuredMultHz": 109.99994385453142,
+        "multRelError": 5.104133506961261e-7,
+        "expectedDivHz": 55,
+        "measuredDivHz": 55.00003176659642,
+        "divRelError": 5.775744803961722e-7
+      },
+      {
+        "M": 2,
+        "D": 4,
+        "expectedMultHz": 220,
+        "measuredMultHz": 219.9487356828963,
+        "multRelError": 0.00023301962319857757,
+        "expectedDivHz": 55,
+        "measuredDivHz": 55.00002676469028,
+        "divRelError": 4.866307324133148e-7
+      },
+      {
+        "M": 3,
+        "D": 2,
+        "expectedMultHz": 330,
+        "measuredMultHz": 329.94403581448427,
+        "multRelError": 0.00016958844095676907,
+        "expectedDivHz": 165,
+        "measuredDivHz": 165.40053778310585,
+        "divRelError": 0.0024275017157930107
+      },
+      {
+        "M": 3,
+        "D": 4,
+        "expectedMultHz": 330,
+        "measuredMultHz": 329.94403581448427,
+        "multRelError": 0.00016958844095676907,
+        "expectedDivHz": 82.5,
+        "measuredDivHz": 82.49812099465437,
+        "divRelError": 0.0000227758223712554
+      },
+      {
+        "M": 4,
+        "D": 6,
+        "expectedMultHz": 440,
+        "measuredMultHz": 440.8747818061418,
+        "multRelError": 0.0019881404685041172,
+        "expectedDivHz": 73.33333333333333,
+        "measuredDivHz": 73.33320486862061,
+        "divRelError": 0.0000017517915370423123
+      },
+      {
+        "M": 5,
+        "D": 4,
+        "expectedMultHz": 550,
+        "measuredMultHz": 550.7814070309886,
+        "multRelError": 0.0014207400563428895,
+        "expectedDivHz": 137.5,
+        "measuredDivHz": 137.32825697691814,
+        "divRelError": 0.0012490401678680676
+      },
+      {
+        "M": 6,
+        "D": 6,
+        "expectedMultHz": 660,
+        "measuredMultHz": 660.7242112013876,
+        "multRelError": 0.0010972896990720624,
+        "expectedDivHz": 110,
+        "measuredDivHz": 110.00061338099091,
+        "divRelError": 0.000005576190826481955
+      },
+      {
+        "M": 7,
+        "D": 4,
+        "expectedMultHz": 770,
+        "measuredMultHz": 770.6718577223264,
+        "multRelError": 0.0008725424965278207,
+        "expectedDivHz": 192.5,
+        "measuredDivHz": 192.64589687374286,
+        "divRelError": 0.0007579058376252277
+      },
+      {
+        "M": 8,
+        "D": 8,
+        "expectedMultHz": 880,
+        "measuredMultHz": 880.6352089872948,
+        "multRelError": 0.0007218283946532335,
+        "expectedDivHz": 110,
+        "measuredDivHz": 110.000335740207,
+        "divRelError": 0.000003052183700059562
+      },
+      {
+        "M": 9,
+        "D": 8,
+        "expectedMultHz": 990,
+        "measuredMultHz": 990.602016849916,
+        "multRelError": 0.0006080978281980064,
+        "expectedDivHz": 123.75,
+        "measuredDivHz": 123.93664255243367,
+        "divRelError": 0.0015082226459286277
+      },
+      {
+        "M": 10,
+        "D": 10,
+        "expectedMultHz": 1100,
+        "measuredMultHz": 1100.0166818349198,
+        "multRelError": 0.000015165304472578678,
+        "expectedDivHz": 110,
+        "measuredDivHz": 109.9999772745049,
+        "divRelError": 2.0659540999965678e-7
+      }
+    ],
+    "sampleRates": [
+      {
+        "sampleRate": 44100,
+        "measuredMultHz": 800.0426767849696,
+        "multRelError": 0.000053345981211947446,
+        "measuredDivHz": 133.33296934311093,
+        "divRelError": 0.0000027299266680813614
+      },
+      {
+        "sampleRate": 48000,
+        "measuredMultHz": 800.046272736142,
+        "multRelError": 0.00005784092017748321,
+        "measuredDivHz": 133.33368873625997,
+        "divRelError": 0.000002665521949722915
+      },
+      {
+        "sampleRate": 96000,
+        "measuredMultHz": 800.0440540549935,
+        "multRelError": 0.00005506756874183339,
+        "measuredDivHz": 133.33332858809382,
+        "divRelError": 3.55892964165605e-8
+      }
+    ],
+    "oversampling": [
+      {
+        "oversampling": 1,
+        "measuredMultHz": 800.0376628087754,
+        "multRelError": 0.00004707851096924287,
+        "measuredDivHz": 133.33607656843444,
+        "divRelError": 0.000020574263258197332
+      },
+      {
+        "oversampling": 8,
+        "measuredMultHz": 800.046272736142,
+        "multRelError": 0.00005784092017748321,
+        "measuredDivHz": 133.33368873625997,
+        "divRelError": 0.000002665521949722915
+      },
+      {
+        "oversampling": 16,
+        "measuredMultHz": 800.0452276563427,
+        "multRelError": 0.00005653457042839705,
+        "measuredDivHz": 133.3333399628557,
+        "divRelError": 4.972141759651549e-8
+      }
+    ]
+  },
+  "dynamicValidation": {
+    "pitchStep": [
+      {
+        "inputHz": 110,
+        "expectedMultHz": 220,
+        "measuredMultHz": 219.89595907219532,
+        "relError": 0.0004729133082030692,
+        "stdDevHz": 11.192850478945504
+      },
+      {
+        "inputHz": 220,
+        "expectedMultHz": 440,
+        "measuredMultHz": 440.05012519182907,
+        "relError": 0.00011392089052060845,
+        "stdDevHz": 10.525922159592854
+      },
+      {
+        "inputHz": 146.832,
+        "expectedMultHz": 293.664,
+        "measuredMultHz": 293.6550335801172,
+        "relError": 0.00003053292157965463,
+        "stdDevHz": 5.293844115170574
+      },
+      {
+        "inputHz": 110,
+        "expectedMultHz": 220,
+        "measuredMultHz": 220.1065074946029,
+        "relError": 0.0004841249754677661,
+        "stdDevHz": 11.245773252239438
+      }
+    ],
+    "vibrato": {
+      "dspFreqHz": 439.68334101752055,
+      "dspDutyCycle": 0.48947999551903854,
+      "dspStdDevHz": 12.045148458318343,
+      "workletFreqHz": 439.68334101752055,
+      "workletDutyCycle": 0.48947999551903854,
+      "workletStdDevHz": 12.045148458318343,
+      "vcoFreqHz": 246.6948890440672
+    },
+    "pluckedStringStats": {
+      "peak": 0.6361629962921143,
+      "min": -0.5144549608230591,
+      "max": 0.6361629962921143,
+      "rms": 0.2957802945302708,
+      "dcMean": 0.003998274727728737,
+      "clippingRatio": 0,
+      "crestFactor": 2.1507957360797336,
+      "hasNaN": false,
+      "hasInfinity": false
+    }
+  },
+  "silenceScenarios": [
+    {
+      "name": "zero_from_init",
+      "fullStats": {
+        "peak": 0.8328834176063538,
+        "min": -0.8328834176063538,
+        "max": 0.6361629962921143,
+        "rms": 0.22359776389193078,
+        "dcMean": 0.007382219108841051,
+        "clippingRatio": 0,
+        "crestFactor": 3.724918367291467,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "tailStats": {
+        "peak": 0.46365734934806824,
+        "min": -0.4010336995124817,
+        "max": 0.46365734934806824,
+        "rms": 0.18312893519418066,
+        "dcMean": 0.015787157806441732,
+        "clippingRatio": 0,
+        "crestFactor": 2.5318628585724556,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "finalTelemetry": {
+        "inputVoltage": 0,
+        "preampOutVoltage": 0,
+        "saturatedVoltage": 0,
+        "sigInDigital": 1,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": 1,
+        "pfdVcontrol": 0,
+        "pfdHiZ": false,
+        "vcoInVoltage": 0.001,
+        "vcoFrequencyHz": 5,
+        "isPhaseLocked": false,
+        "finalOutputVoltage": -0.0962862705922779,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 0,
+        "multiplierFrequencyEstimateHz": 0,
+        "dividerFrequencyEstimateHz": 0,
+        "lockConfidence": 0,
+        "lockState": "no_signal"
+      }
+    },
+    {
+      "name": "sine_then_silence",
+      "fullStats": {
+        "peak": 0.6361629962921143,
+        "min": -0.5106292366981506,
+        "max": 0.6361629962921143,
+        "rms": 0.23842316398827873,
+        "dcMean": 0.0005750444703222999,
+        "clippingRatio": 0,
+        "crestFactor": 2.6682096892371963,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "tailStats": {
+        "peak": 0.5106292366981506,
+        "min": -0.5106292366981506,
+        "max": 0.40216749906539917,
+        "rms": 0.22128723613552262,
+        "dcMean": 0.019878644935010622,
+        "clippingRatio": 0,
+        "crestFactor": 2.307540396886817,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "finalTelemetry": {
+        "inputVoltage": 0,
+        "preampOutVoltage": 0.000003387751023818025,
+        "saturatedVoltage": 0.033877510238180246,
+        "sigInDigital": 0,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": -1,
+        "pfdVcontrol": 0,
+        "pfdHiZ": false,
+        "vcoInVoltage": 0.0022640920392231418,
+        "vcoFrequencyHz": 5.617195135327522,
+        "isPhaseLocked": false,
+        "finalOutputVoltage": -0.36865598672518085,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 0,
+        "multiplierFrequencyEstimateHz": 0,
+        "dividerFrequencyEstimateHz": 0,
+        "lockConfidence": 0,
+        "lockState": "no_signal"
+      }
+    },
+    {
+      "name": "exp_decay",
+      "fullStats": {
+        "peak": 0.6392310261726379,
+        "min": -0.5054726004600525,
+        "max": 0.6392310261726379,
+        "rms": 0.26374972968814747,
+        "dcMean": 0.0016621722550733263,
+        "clippingRatio": 0,
+        "crestFactor": 2.4236272277073128,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "tailStats": {
+        "peak": 0.5401635766029358,
+        "min": -0.4912473261356354,
+        "max": 0.5401635766029358,
+        "rms": 0.2561981504915049,
+        "dcMean": -0.004503038473936613,
+        "clippingRatio": 0,
+        "crestFactor": 2.108382029950863,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "finalTelemetry": {
+        "inputVoltage": -0.000004054068085679319,
+        "preampOutVoltage": 0.0010044596864280098,
+        "saturatedVoltage": 10.044596864280098,
+        "sigInDigital": 1,
+        "vcoOutDigital": 0,
+        "multDigital": 1,
+        "divDigital": 1,
+        "pfdVcontrol": 11.85,
+        "pfdHiZ": false,
+        "vcoInVoltage": 0.7593183950429181,
+        "vcoFrequencyHz": 1883.863164972426,
+        "isPhaseLocked": true,
+        "finalOutputVoltage": 0.502342129682994,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 199.74329264091295,
+        "multiplierFrequencyEstimateHz": 897.2538000505255,
+        "dividerFrequencyEstimateHz": 129.65508873543345,
+        "lockConfidence": 0.896183526480029,
+        "lockState": "locked"
+      }
+    },
+    {
+      "name": "low_level_noise",
+      "fullStats": {
+        "peak": 0.6361629962921143,
+        "min": -0.5121888518333435,
+        "max": 0.6361629962921143,
+        "rms": 0.28169674259166494,
+        "dcMean": 0.0028665824081538648,
+        "clippingRatio": 0,
+        "crestFactor": 2.2583257102630676,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "tailStats": {
+        "peak": 0.568062424659729,
+        "min": -0.5106606483459473,
+        "max": 0.568062424659729,
+        "rms": 0.28083942234020876,
+        "dcMean": -0.0007968772676188868,
+        "clippingRatio": 0,
+        "crestFactor": 2.0227303557531835,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "finalTelemetry": {
+        "inputVoltage": 0.00005796778059448115,
+        "preampOutVoltage": -0.0012632606107806906,
+        "saturatedVoltage": -11.85,
+        "sigInDigital": 0,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": 1,
+        "pfdVcontrol": 11.85,
+        "pfdHiZ": true,
+        "vcoInVoltage": 0.27924212417700095,
+        "vcoFrequencyHz": 692.7975869937599,
+        "isPhaseLocked": false,
+        "finalOutputVoltage": 0.11632545888501054,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 400.1336670210989,
+        "multiplierFrequencyEstimateHz": 1079.5883775986476,
+        "dividerFrequencyEstimateHz": 196.6063284393667,
+        "lockConfidence": 0.11028645833333331,
+        "lockState": "unlocked"
+      }
+    },
+    {
+      "name": "abrupt_cutoff",
+      "fullStats": {
+        "peak": 0.6361629962921143,
+        "min": -0.5159080624580383,
+        "max": 0.6361629962921143,
+        "rms": 0.2653018784483335,
+        "dcMean": 0.00009008683214282816,
+        "clippingRatio": 0,
+        "crestFactor": 2.3978834978961694,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "tailStats": {
+        "peak": 0.4118005037307739,
+        "min": -0.386168509721756,
+        "max": 0.4118005037307739,
+        "rms": 0.2235051987978689,
+        "dcMean": 0.010437911142362281,
+        "clippingRatio": 0,
+        "crestFactor": 1.8424649893857432,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "finalTelemetry": {
+        "inputVoltage": 0,
+        "preampOutVoltage": 0.00001726197966102038,
+        "saturatedVoltage": 0.1726197966102038,
+        "sigInDigital": 0,
+        "vcoOutDigital": 0,
+        "multDigital": 1,
+        "divDigital": 1,
+        "pfdVcontrol": 0,
+        "pfdHiZ": false,
+        "vcoInVoltage": 0.005879645747685474,
+        "vcoFrequencyHz": 14.587356396818702,
+        "isPhaseLocked": false,
+        "finalOutputVoltage": 0.23469662117517717,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 0,
+        "multiplierFrequencyEstimateHz": 0,
+        "dividerFrequencyEstimateHz": 0,
+        "lockConfidence": 0,
+        "lockState": "no_signal"
+      }
+    },
+    {
+      "name": "return_after_silence",
+      "fullStats": {
+        "peak": 0.6411668062210083,
+        "min": -0.5171468257904053,
+        "max": 0.6411668062210083,
+        "rms": 0.2500761956993008,
+        "dcMean": 0.0022310811366427342,
+        "clippingRatio": 0,
+        "crestFactor": 2.5638857965992363,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "tailStats": {
+        "peak": 0.5062677264213562,
+        "min": -0.5062677264213562,
+        "max": 0.49781331419944763,
+        "rms": 0.26758910004487174,
+        "dcMean": -0.0004382633668002048,
+        "clippingRatio": 0,
+        "crestFactor": 1.8919594495308691,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "finalTelemetry": {
+        "inputVoltage": -0.0036647728644311427,
+        "preampOutVoltage": 0.9132897829027214,
+        "saturatedVoltage": 11.85,
+        "sigInDigital": 1,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": 1,
+        "pfdVcontrol": 11.85,
+        "pfdHiZ": true,
+        "vcoInVoltage": 0.19505941550356404,
+        "vcoFrequencyHz": 483.94092681956664,
+        "isPhaseLocked": true,
+        "finalOutputVoltage": 0.03588677164759589,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 199.99999999999994,
+        "multiplierFrequencyEstimateHz": 899.0207095842197,
+        "dividerFrequencyEstimateHz": 129.8111740348047,
+        "lockConfidence": 0.8973524126793591,
+        "lockState": "locked"
+      }
+    }
+  ],
+  "inputGainSweep": [
+    {
+      "gain": 0,
+      "externalStats": {
+        "peak": 0.40269461274147034,
+        "min": -0.4012470841407776,
+        "max": 0.40269461274147034,
+        "rms": 0.19698202655061994,
+        "dcMean": -0.025462369818085185,
+        "clippingRatio": 0,
+        "crestFactor": 2.0443216053419313,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "externalLastTelemetry": {
+        "inputVoltage": 0,
+        "preampOutVoltage": 0,
+        "saturatedVoltage": 0,
+        "sigInDigital": 1,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": 1,
+        "pfdVcontrol": 0,
+        "pfdHiZ": false,
+        "vcoInVoltage": 0.001,
+        "vcoFrequencyHz": 5,
+        "isPhaseLocked": false,
+        "finalOutputVoltage": -0.1947254054167962,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 0,
+        "multiplierFrequencyEstimateHz": 0,
+        "dividerFrequencyEstimateHz": 0,
+        "lockConfidence": 0,
+        "lockState": "no_signal"
+      },
+      "syntheticStats": {
+        "peak": 0.40269461274147034,
+        "min": -0.4012470841407776,
+        "max": 0.40269461274147034,
+        "rms": 0.19698202655061994,
+        "dcMean": -0.025462369818085185,
+        "clippingRatio": 0,
+        "crestFactor": 2.0443216053419313,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "syntheticLastTelemetry": {
+        "inputVoltage": 0,
+        "preampOutVoltage": 0,
+        "saturatedVoltage": 0,
+        "sigInDigital": 1,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": 1,
+        "pfdVcontrol": 0,
+        "pfdHiZ": false,
+        "vcoInVoltage": 0.001,
+        "vcoFrequencyHz": 5,
+        "isPhaseLocked": false,
+        "finalOutputVoltage": -0.1947254054167962,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 0,
+        "multiplierFrequencyEstimateHz": 0,
+        "dividerFrequencyEstimateHz": 0,
+        "lockConfidence": 0,
+        "lockState": "no_signal"
+      }
+    },
+    {
+      "gain": 0.25,
+      "externalStats": {
+        "peak": 0.4989478290081024,
+        "min": -0.4989478290081024,
+        "max": 0.4979296922683716,
+        "rms": 0.2670786014761686,
+        "dcMean": -0.0000022037219981333087,
+        "clippingRatio": 0,
+        "crestFactor": 1.8681684951559983,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "externalLastTelemetry": {
+        "inputVoltage": -0.009567365143448114,
+        "preampOutVoltage": -0.2934338732061104,
+        "saturatedVoltage": -11.85,
+        "sigInDigital": 0,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": -1,
+        "pfdVcontrol": 11.85,
+        "pfdHiZ": true,
+        "vcoInVoltage": 0.1744827198299896,
+        "vcoFrequencyHz": 432.8903012988938,
+        "isPhaseLocked": true,
+        "finalOutputVoltage": -0.4605923185810188,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 199.99999999999994,
+        "multiplierFrequencyEstimateHz": 898.7446899918147,
+        "dividerFrequencyEstimateHz": 129.8073019404656,
+        "lockConfidence": 0.8971161730300401,
+        "lockState": "locked"
+      },
+      "syntheticStats": {
+        "peak": 0.5061790943145752,
+        "min": -0.5061790943145752,
+        "max": 0.4977123439311981,
+        "rms": 0.2671416909329736,
+        "dcMean": 0.000002597115434355146,
+        "clippingRatio": 0,
+        "crestFactor": 1.8947963253013047,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "syntheticLastTelemetry": {
+        "inputVoltage": -0.020729291025190073,
+        "preampOutVoltage": -0.6357733950863095,
+        "saturatedVoltage": -11.85,
+        "sigInDigital": 0,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": -1,
+        "pfdVcontrol": 11.85,
+        "pfdHiZ": true,
+        "vcoInVoltage": 0.17446792046227672,
+        "vcoFrequencyHz": 432.85358418011833,
+        "isPhaseLocked": true,
+        "finalOutputVoltage": -0.4608621309621542,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 199.99999999999994,
+        "multiplierFrequencyEstimateHz": 898.8529742303875,
+        "dividerFrequencyEstimateHz": 129.80576825401312,
+        "lockConfidence": 0.8971677204604069,
+        "lockState": "locked"
+      }
+    },
+    {
+      "gain": 0.5,
+      "externalStats": {
+        "peak": 0.5061790943145752,
+        "min": -0.5061790943145752,
+        "max": 0.4977124035358429,
+        "rms": 0.2671416908869056,
+        "dcMean": 0.0000026044639501113426,
+        "clippingRatio": 0,
+        "crestFactor": 1.894796325628058,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "externalLastTelemetry": {
+        "inputVoltage": -0.019134730286896228,
+        "preampOutVoltage": -0.5868677464122208,
+        "saturatedVoltage": -11.85,
+        "sigInDigital": 0,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": -1,
+        "pfdVcontrol": 11.85,
+        "pfdHiZ": true,
+        "vcoInVoltage": 0.17446792046227672,
+        "vcoFrequencyHz": 432.85358418011833,
+        "isPhaseLocked": true,
+        "finalOutputVoltage": -0.4608621309509214,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 199.99999999999994,
+        "multiplierFrequencyEstimateHz": 898.8529742303875,
+        "dividerFrequencyEstimateHz": 129.80576825401312,
+        "lockConfidence": 0.8971677204604069,
+        "lockState": "locked"
+      },
+      "syntheticStats": {
+        "peak": 0.5061650276184082,
+        "min": -0.5061650276184082,
+        "max": 0.49780258536338806,
+        "rms": 0.26717177556104255,
+        "dcMean": 0.00039523179140373563,
+        "clippingRatio": 0,
+        "crestFactor": 1.8945303131496436,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "syntheticLastTelemetry": {
+        "inputVoltage": -0.041458582050380145,
+        "preampOutVoltage": -1.271546790172619,
+        "saturatedVoltage": -11.85,
+        "sigInDigital": 0,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": 1,
+        "pfdVcontrol": 11.85,
+        "pfdHiZ": true,
+        "vcoInVoltage": 0.17448003011149385,
+        "vcoFrequencyHz": 432.88362812775586,
+        "isPhaseLocked": true,
+        "finalOutputVoltage": -0.3383700389745802,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 200.00000000000006,
+        "multiplierFrequencyEstimateHz": 899.0206253751146,
+        "dividerFrequencyEstimateHz": 137.05062744000057,
+        "lockConfidence": 0.8973513570800158,
+        "lockState": "locked"
+      }
+    },
+    {
+      "gain": 1,
+      "externalStats": {
+        "peak": 0.50625079870224,
+        "min": -0.50625079870224,
+        "max": 0.4977310597896576,
+        "rms": 0.26713472529571797,
+        "dcMean": -0.0000066184121811071845,
+        "clippingRatio": 0,
+        "crestFactor": 1.8951141531368514,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "externalLastTelemetry": {
+        "inputVoltage": -0.038269460573792456,
+        "preampOutVoltage": -1.1737354928244417,
+        "saturatedVoltage": -11.85,
+        "sigInDigital": 0,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": -1,
+        "pfdVcontrol": 11.85,
+        "pfdHiZ": true,
+        "vcoInVoltage": 0.1744552939684177,
+        "vcoFrequencyHz": 432.82225794485373,
+        "isPhaseLocked": true,
+        "finalOutputVoltage": -0.46085430932625016,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 199.99999999999994,
+        "multiplierFrequencyEstimateHz": 899.2254262164021,
+        "dividerFrequencyEstimateHz": 129.81024801828366,
+        "lockConfidence": 0.8953435087373569,
+        "lockState": "locked"
+      },
+      "syntheticStats": {
+        "peak": 0.506237268447876,
+        "min": -0.506237268447876,
+        "max": 0.49779456853866577,
+        "rms": 0.2671400382933372,
+        "dcMean": 0.0003949998541630464,
+        "clippingRatio": 0,
+        "crestFactor": 1.8950258137344218,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "syntheticLastTelemetry": {
+        "inputVoltage": -0.08291716410076029,
+        "preampOutVoltage": -2.543093580345238,
+        "saturatedVoltage": -11.85,
+        "sigInDigital": 0,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": 1,
+        "pfdVcontrol": 11.85,
+        "pfdHiZ": true,
+        "vcoInVoltage": 0.17448262194345052,
+        "vcoFrequencyHz": 432.8900584431345,
+        "isPhaseLocked": true,
+        "finalOutputVoltage": -0.33838500093622537,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 200.00000000000006,
+        "multiplierFrequencyEstimateHz": 899.0732743411402,
+        "dividerFrequencyEstimateHz": 137.05149593363154,
+        "lockConfidence": 0.8973482027879689,
+        "lockState": "locked"
+      }
+    },
+    {
+      "gain": 2,
+      "externalStats": {
+        "peak": 0.5061650276184082,
+        "min": -0.5061650276184082,
+        "max": 0.49780258536338806,
+        "rms": 0.26717177555078664,
+        "dcMean": 0.00039522131804108085,
+        "clippingRatio": 0,
+        "crestFactor": 1.8945303132223688,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "externalLastTelemetry": {
+        "inputVoltage": -0.07653892114758491,
+        "preampOutVoltage": -2.3474709856488833,
+        "saturatedVoltage": -11.85,
+        "sigInDigital": 0,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": 1,
+        "pfdVcontrol": 11.85,
+        "pfdHiZ": true,
+        "vcoInVoltage": 0.17448003011149382,
+        "vcoFrequencyHz": 432.8836281277558,
+        "isPhaseLocked": true,
+        "finalOutputVoltage": -0.33837003899072127,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 200.00000000000006,
+        "multiplierFrequencyEstimateHz": 899.0206253751146,
+        "dividerFrequencyEstimateHz": 137.05062744000057,
+        "lockConfidence": 0.8973513570800158,
+        "lockState": "locked"
+      },
+      "syntheticStats": {
+        "peak": 0.506237268447876,
+        "min": -0.506237268447876,
+        "max": 0.49779456853866577,
+        "rms": 0.2671400382924435,
+        "dcMean": 0.0003949993816881374,
+        "clippingRatio": 0,
+        "crestFactor": 1.8950258137407618,
+        "hasNaN": false,
+        "hasInfinity": false
+      },
+      "syntheticLastTelemetry": {
+        "inputVoltage": -0.16583432820152058,
+        "preampOutVoltage": -5.086187160690476,
+        "saturatedVoltage": -11.85,
+        "sigInDigital": 0,
+        "vcoOutDigital": 1,
+        "multDigital": -1,
+        "divDigital": 1,
+        "pfdVcontrol": 11.85,
+        "pfdHiZ": true,
+        "vcoInVoltage": 0.17448262194345052,
+        "vcoFrequencyHz": 432.8900584431345,
+        "isPhaseLocked": true,
+        "finalOutputVoltage": -0.33838500093692725,
+        "feedbackPulse": 0,
+        "inputFrequencyEstimateHz": 200.00000000000006,
+        "multiplierFrequencyEstimateHz": 899.0732743411402,
+        "dividerFrequencyEstimateHz": 137.05149593363154,
+        "lockConfidence": 0.8973482027879689,
+        "lockState": "locked"
+      }
+    }
+  ],
+  "equivalence": {
+    "maxAbsDiff": 0,
+    "rmsDiff": 0,
+    "dspStats": {
+      "peak": 0.6361629962921143,
+      "min": -0.5062507390975952,
+      "max": 0.6361629962921143,
+      "rms": 0.2678299025808004,
+      "dcMean": 0.00781013701571059,
+      "clippingRatio": 0,
+      "crestFactor": 2.3752500753727195,
+      "hasNaN": false,
+      "hasInfinity": false
+    },
+    "workletStats": {
+      "peak": 0.6361629962921143,
+      "min": -0.5062507390975952,
+      "max": 0.6361629962921143,
+      "rms": 0.2678299025808004,
+      "dcMean": 0.00781013701571059,
+      "clippingRatio": 0,
+      "crestFactor": 2.3752500753727195,
+      "hasNaN": false,
+      "hasInfinity": false
+    }
+  }
+}

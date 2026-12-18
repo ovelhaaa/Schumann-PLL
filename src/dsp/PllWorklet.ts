@@ -94,7 +94,7 @@ class SchumannPllWorkletProcessor extends AudioWorkletProcessor {
     this.vcoPhase = 0;
     this.vcoOut = 0;
     this.vcoOutPrev = 0;
-    this.vcoFreqHz = 200;
+    this.vcoFreqHz = 0;
 
     // 4017 Counters
     this.multPulseCount = 0;
@@ -106,11 +106,15 @@ class SchumannPllWorkletProcessor extends AudioWorkletProcessor {
     this.divOutputState = 0;
     this.divAudioToggle = 0;
 
-    // LM660 Output filter (Section 5)
+    // LM660 Output filter & gain staging (Section 5)
     this.out_R = 10000;
     this.out_C = 10e-9;
     this.outFilterX = 0;
     this.outFilterUPrev = 0;
+    this.outputHeadroomScale = 0.35;
+    this.dcBlockerR = 0;
+    this.dcPrevIn = 0;
+    this.dcPrevOut = 0;
 
     // Params
     this.params = {
@@ -131,6 +135,7 @@ class SchumannPllWorkletProcessor extends AudioWorkletProcessor {
       master: 0.8,
       active: true,
       oversampling: 8,
+      voiceMode: 'authentic',
       currentSource: 'dafx_200hz',
       inputGain: 1.0,
     };
@@ -153,11 +158,44 @@ class SchumannPllWorkletProcessor extends AudioWorkletProcessor {
     this.riffNoteIndex = 0;
     this.vibratoPhase = 0;
 
-    // Telemetry throttling
+    // Telemetry throttling & diagnostic lock/frequency state (zero per-sample alloc)
     this.telemetryCounter = 0;
     this.phaseLocked = false;
-    this.lockTransitions = 0;
     this.lockWindow = 0;
+    this.lockWindowSamples = Math.max(1, Math.round(0.05 * this.internalFs));
+    this.pfdActiveSamples = 0;
+    this.lockConfidence = 0;
+    this.lockState = 'no_signal';
+    this.lockStreak = 0;
+    this.acquireWindows = 0;
+
+    this.sigEdgeSeen = false;
+    this.samplesSinceSigEdge = 0;
+    this.sigPeriodEst = 0;
+    this.compEdgeSeen = false;
+    this.samplesSinceCompEdge = 0;
+    this.compPeriodEst = 0;
+    this.multEdgeSeen = false;
+    this.samplesSinceMultEdge = 0;
+    this.multPeriodEst = 0;
+    this.multVoicePrev = 0;
+    this.divEdgeSeen = false;
+    this.samplesSinceDivEdge = 0;
+    this.divPeriodEst = 0;
+    this.divVoicePrev = 0;
+
+    this.inputFreqEstHz = 0;
+    this.multFreqEstHz = 0;
+    this.divFreqEstHz = 0;
+
+    this.lastInputVoltage = 0;
+    this.lastPreampOutVoltage = 0;
+    this.lastSaturatedVoltage = 0;
+    this.lastSigInDigital = 0;
+    this.lastMultDigital = 0;
+    this.lastDivDigital = 0;
+    this.lastFeedbackPulse = 0;
+    this.lastFinalOutputVoltage = 0;
 
     this.port.onmessage = (event) => {
       const msg = event.data;
@@ -254,8 +292,12 @@ class SchumannPllWorkletProcessor extends AudioWorkletProcessor {
     this.vco_R1 = 10000.0 + (1.0 - this.params.lagTime) * 50000.0;
     this.vco_denom = 2.0 * this.vco_C1 * ((this.VCC / 10.0) + 0.6);
     this.multRotary = Math.max(1, Math.min(10, Math.round(this.params.multiplier)));
-    this.divRotary = Math.max(1, Math.min(10, Math.round(this.params.divider)));
+    this.divRotary = Math.max(2, Math.min(10, Math.round(this.params.divider)));
     this.triggerOffset = 0.60 * (2.0 * this.params.trigger - 1.0);
+
+    // 3 Hz 1st-order DC blocker at base sample rate (< 0.02 dB at 41.2 Hz)
+    this.dcBlockerR = Math.exp((-2.0 * Math.PI * 3.0) / this.baseFs);
+    this.lockWindowSamples = Math.max(1, Math.round(0.05 * this.internalFs));
   }
 
   // Bilinear Discretization helper for N x N matrix
@@ -695,31 +737,31 @@ class SchumannPllWorkletProcessor extends AudioWorkletProcessor {
       if (this.multTimer >= pulseWidth) this.multOutputState = 0;
     }
 
-    // 9. Divider 4017 Counter (Algorithm 4)
+    // 9. Divider 4017 Counter (Algorithm 4 — CD4017 Q0 1-VCO-cycle pulse every divRotary cycles)
     if (vcoRising) {
       this.divPulseCount++;
-      if (this.divOutputState === 1) this.divOutputState = 0;
+      if (this.divOutputState === 1) {
+        this.divOutputState = 0;
+      }
+      if (this.divPulseCount === 1) {
+        this.divOutputState = 1;
+      }
       if (this.divPulseCount >= this.divRotary) {
         this.divPulseCount = 0;
-        this.divOutputState = 1;
-        this.divAudioToggle = this.divAudioToggle === 1 ? 0 : 1;
+        this.divAudioToggle = this.divAudioToggle === 1 ? 0 : 1; // legacy_subharmonic only
       }
     }
 
-    // 10. Lock telemetry
-    this.lockWindow++;
-    if (this.Qup === 1 || this.Qdown === 1) this.lockTransitions++;
-    if (this.lockWindow >= 256 * this.oversamplingFactor) {
-      this.phaseLocked = this.lockTransitions <= 16 * this.oversamplingFactor;
-      this.lockWindow = 0;
-      this.lockTransitions = 0;
-    }
-
-    // 11. Analog Output Processing (Section 5)
+    // 10. Analog Output Processing (Section 5)
+    const isLegacy = this.params.voiceMode === 'legacy_subharmonic';
     const sSq = (sigIn > 0 ? 1.0 : -1.0);
-    const multVoiceRaw = (this.multRotary === 1 ? (this.vcoOut > 0 ? 1.0 : -1.0) : (this.multAudioToggle > 0 ? 1.0 : -1.0));
+    const multVoiceRaw = isLegacy
+      ? (this.multRotary === 1 ? (this.vcoOut > 0 ? 1.0 : -1.0) : (this.multAudioToggle > 0 ? 1.0 : -1.0))
+      : (this.vcoOut > 0 ? -1.0 : 1.0);
     const sMult = multVoiceRaw * this.params.multiplierPhase;
-    const divVoiceRaw = (this.divAudioToggle > 0 ? 1.0 : -1.0);
+    const divVoiceRaw = isLegacy
+      ? (this.divAudioToggle > 0 ? 1.0 : -1.0)
+      : (this.divOutputState > 0 ? -1.0 : 1.0);
     const sDiv = divVoiceRaw * this.params.dividerPhase;
 
     const vSumRaw =
@@ -727,7 +769,7 @@ class SchumannPllWorkletProcessor extends AudioWorkletProcessor {
       this.params.multiplierLevel * sMult +
       this.params.dividerLevel * sDiv;
 
-    // LM660 clipping
+    // LM660 clipping (asymmetric single-supply saturation preserved)
     const vSumShifted = vSumRaw + 1.2;
     const vSumClipped = Math.max(0.0, Math.min(3.5, vSumShifted)) - 1.2;
 
@@ -737,37 +779,172 @@ class SchumannPllWorkletProcessor extends AudioWorkletProcessor {
     this.outFilterX = this.out_alpha * this.outFilterX + this.out_beta * uSumOut;
     const filterOut = this.out_cout * this.outFilterX + this.out_dout * vSumClipped;
 
-    return filterOut * this.params.master * 0.8;
+    const y = filterOut * this.params.master * this.outputHeadroomScale;
+
+    // 11. Diagnostic Lock & Frequency Estimation (zero allocation, purely observational)
+    this.samplesSinceSigEdge++;
+    this.samplesSinceCompEdge++;
+    this.samplesSinceMultEdge++;
+    this.samplesSinceDivEdge++;
+
+    if (sigRising) {
+      if (this.sigEdgeSeen && this.samplesSinceSigEdge > 0) {
+        this.sigPeriodEst = this.sigPeriodEst <= 0
+          ? this.samplesSinceSigEdge
+          : 0.75 * this.sigPeriodEst + 0.25 * this.samplesSinceSigEdge;
+      }
+      this.sigEdgeSeen = true;
+      this.samplesSinceSigEdge = 0;
+    }
+
+    if (compRising) {
+      if (this.compEdgeSeen && this.samplesSinceCompEdge > 0) {
+        this.compPeriodEst = this.compPeriodEst <= 0
+          ? this.samplesSinceCompEdge
+          : 0.75 * this.compPeriodEst + 0.25 * this.samplesSinceCompEdge;
+      }
+      this.compEdgeSeen = true;
+      this.samplesSinceCompEdge = 0;
+    }
+
+    if (multVoiceRaw > 0 && this.multVoicePrev <= 0) {
+      if (this.multEdgeSeen && this.samplesSinceMultEdge > 0) {
+        this.multPeriodEst = this.multPeriodEst <= 0
+          ? this.samplesSinceMultEdge
+          : 0.75 * this.multPeriodEst + 0.25 * this.samplesSinceMultEdge;
+      }
+      this.multEdgeSeen = true;
+      this.samplesSinceMultEdge = 0;
+    }
+    this.multVoicePrev = multVoiceRaw;
+
+    if (divVoiceRaw > 0 && this.divVoicePrev <= 0) {
+      if (this.divEdgeSeen && this.samplesSinceDivEdge > 0) {
+        this.divPeriodEst = this.divPeriodEst <= 0
+          ? this.samplesSinceDivEdge
+          : 0.75 * this.divPeriodEst + 0.25 * this.samplesSinceDivEdge;
+      }
+      this.divEdgeSeen = true;
+      this.samplesSinceDivEdge = 0;
+    }
+    this.divVoicePrev = divVoiceRaw;
+
+    if (this.Qup === 1 || this.Qdown === 1) {
+      this.pfdActiveSamples++;
+    }
+
+    this.lockWindow++;
+    if (this.lockWindow >= this.lockWindowSamples) {
+      const sigTimeout = 0.15 * this.internalFs;
+      if (this.samplesSinceSigEdge > sigTimeout || this.sigPeriodEst <= 0) {
+        this.lockState = 'no_signal';
+        this.phaseLocked = false;
+        this.lockConfidence = 0;
+        this.lockStreak = 0;
+        this.acquireWindows = 0;
+        this.sigEdgeSeen = false;
+        this.sigPeriodEst = 0;
+        this.inputFreqEstHz = 0;
+        this.multFreqEstHz = 0;
+        this.divFreqEstHz = 0;
+      } else {
+        this.inputFreqEstHz = this.internalFs / this.sigPeriodEst;
+        const compFreqEstHz =
+          this.compPeriodEst > 0 && this.samplesSinceCompEdge <= sigTimeout
+            ? this.internalFs / this.compPeriodEst
+            : 0;
+        this.multFreqEstHz =
+          this.multPeriodEst > 0 && this.samplesSinceMultEdge <= sigTimeout
+            ? this.internalFs / this.multPeriodEst
+            : 0;
+        this.divFreqEstHz =
+          this.divPeriodEst > 0 && this.samplesSinceDivEdge <= 0.30 * this.internalFs
+            ? this.internalFs / this.divPeriodEst
+            : 0;
+
+        const relErr =
+          compFreqEstHz > 0
+            ? Math.abs(this.inputFreqEstHz - compFreqEstHz) / this.inputFreqEstHz
+            : 1.0;
+        const pfdRatio = this.pfdActiveSamples / this.lockWindow;
+        const freqConf = Math.max(0, Math.min(1, 1.0 - relErr / 0.05));
+        const pfdConf = Math.max(0, Math.min(1, 1.0 - pfdRatio / 0.6));
+        this.lockConfidence = 0.75 * freqConf + 0.25 * pfdConf;
+
+        if (this.phaseLocked) {
+          if (relErr < 0.05) {
+            this.lockState = 'locked';
+          } else {
+            this.phaseLocked = false;
+            this.lockStreak = 0;
+            this.acquireWindows = 1;
+            this.lockState = 'unlocked';
+          }
+        } else {
+          if (relErr < 0.025) {
+            this.lockStreak++;
+            if (this.lockStreak >= 2) {
+              this.phaseLocked = true;
+              this.lockState = 'locked';
+            } else {
+              this.acquireWindows++;
+              this.lockState = 'acquiring';
+            }
+          } else {
+            this.lockStreak = 0;
+            this.acquireWindows++;
+            this.lockState = this.acquireWindows <= 10 ? 'acquiring' : 'unlocked';
+          }
+        }
+      }
+
+      this.lockWindow = 0;
+      this.pfdActiveSamples = 0;
+    }
+
+    this.lastInputVoltage = Vin;
+    this.lastPreampOutVoltage = out2;
+    this.lastSaturatedVoltage = voutComp;
+    this.lastSigInDigital = sigIn > 0 ? 1 : 0;
+    this.lastMultDigital = multVoiceRaw;
+    this.lastDivDigital = divVoiceRaw;
+    this.lastFeedbackPulse = this.multOutputState;
+
+    return y;
   }
 
   processSample(inRaw) {
     if (!this.params.active) {
       this.prevInputSample = inRaw;
+      this.lastFinalOutputVoltage = inRaw;
       return inRaw;
     }
 
     const OVERSAMPLE = this.oversamplingFactor;
+    let rawOut = 0;
     if (OVERSAMPLE === 1) {
-      const out = this.processCoreSample(inRaw);
-      this.prevInputSample = inRaw;
-      return out;
-    }
+      rawOut = this.processCoreSample(inRaw);
+    } else {
+      const uPrev = this.prevInputSample;
+      const uDiff = inRaw - uPrev;
 
-    let decimatedOut = 0;
-    const uPrev = this.prevInputSample;
-    const uDiff = inRaw - uPrev;
-
-    for (let k = 1; k <= OVERSAMPLE; k++) {
-      const interpolatedIn = uPrev + uDiff * (k / OVERSAMPLE);
-      const subOut = this.processCoreSample(interpolatedIn);
-      const filtered = this.processAntiAlias(subOut);
-      if (k === OVERSAMPLE) {
-        decimatedOut = filtered;
+      for (let k = 1; k <= OVERSAMPLE; k++) {
+        const interpolatedIn = uPrev + uDiff * (k / OVERSAMPLE);
+        const subOut = this.processCoreSample(interpolatedIn);
+        const filtered = this.processAntiAlias(subOut);
+        if (k === OVERSAMPLE) {
+          rawOut = filtered;
+        }
       }
     }
 
     this.prevInputSample = inRaw;
-    return decimatedOut;
+    const dcBlocked = rawOut - this.dcPrevIn + this.dcBlockerR * this.dcPrevOut;
+    this.dcPrevIn = rawOut;
+    this.dcPrevOut = dcBlocked;
+    const finalOut = Math.max(-1.0, Math.min(1.0, dcBlocked));
+    this.lastFinalOutputVoltage = finalOut;
+    return finalOut;
   }
 
   process(inputs, outputs) {
@@ -777,7 +954,9 @@ class SchumannPllWorkletProcessor extends AudioWorkletProcessor {
 
       const inputChannel = inputs[0] && inputs[0][0];
       const isSynthetic = (this.params.currentSource !== 'microphone' && this.params.currentSource !== 'file');
-      const gain = this.params.inputGain || 1.0;
+      const gain = (typeof this.params.inputGain === 'number' && Number.isFinite(this.params.inputGain))
+        ? Math.max(0, this.params.inputGain)
+        : 1.0;
 
       for (let i = 0; i < outputChannel.length; i++) {
         let inSample = 0;
@@ -786,30 +965,36 @@ class SchumannPllWorkletProcessor extends AudioWorkletProcessor {
         } else if (inputChannel) {
           inSample = inputChannel[i] * gain;
         }
-        const out = this.processSample(inSample);
-        outputChannel[i] = Math.max(-1.0, Math.min(1.0, out));
+        outputChannel[i] = this.processSample(inSample);
       }
 
-      // Telemetry reporting throttled to ~15 Hz (every 25 audio blocks of 128 samples)
+      // Telemetry reporting throttled to ~20 Hz (within 15-30 Hz target)
+      const throttleBlocks = Math.max(1, Math.round(this.baseFs / (128 * 20)));
       this.telemetryCounter++;
-      if (this.telemetryCounter >= 25) {
+      if (this.telemetryCounter >= throttleBlocks) {
         this.telemetryCounter = 0;
         this.port.postMessage({
           type: 'TELEMETRY',
           telemetry: {
-            inputVoltage: 0,
-            preampOutVoltage: 0,
-            saturatedVoltage: 0,
-            sigInDigital: 0,
+            inputVoltage: this.lastInputVoltage,
+            preampOutVoltage: this.lastPreampOutVoltage,
+            saturatedVoltage: this.lastSaturatedVoltage,
+            sigInDigital: this.lastSigInDigital,
             vcoOutDigital: this.vcoOut,
-            multDigital: this.multAudioToggle,
-            divDigital: this.divAudioToggle,
+            multDigital: this.lastMultDigital,
+            divDigital: this.lastDivDigital,
             pfdVcontrol: this.pfdVcontrol,
             pfdHiZ: this.pfdHiZ,
             vcoInVoltage: this.vcoIn,
             vcoFrequencyHz: this.vcoFreqHz,
             isPhaseLocked: this.phaseLocked,
-            finalOutputVoltage: outputChannel[0] || 0
+            finalOutputVoltage: this.lastFinalOutputVoltage,
+            feedbackPulse: this.lastFeedbackPulse,
+            inputFrequencyEstimateHz: this.inputFreqEstHz,
+            multiplierFrequencyEstimateHz: this.multFreqEstHz,
+            dividerFrequencyEstimateHz: this.divFreqEstHz,
+            lockConfidence: this.lockConfidence,
+            lockState: this.lockState
           }
         });
       }

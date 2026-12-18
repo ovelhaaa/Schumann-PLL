@@ -34,6 +34,12 @@ export default function App() {
     vcoFrequencyHz: 0,
     isPhaseLocked: false,
     finalOutputVoltage: 0,
+    feedbackPulse: 0,
+    inputFrequencyEstimateHz: 0,
+    multiplierFrequencyEstimateHz: 0,
+    dividerFrequencyEstimateHz: 0,
+    lockConfidence: 0,
+    lockState: 'no_signal',
   });
 
   // Sync telemetry updates and audio running state

@@ -3,6 +3,10 @@
  * Exactly matching the 15 user-accessible hardware controls from DAFx24 paper.
  */
 
+export type PllVoiceMode = 'authentic' | 'legacy_subharmonic';
+
+export type PllLockState = 'no_signal' | 'acquiring' | 'locked' | 'unlocked';
+
 export interface SchumannPllParams {
   // --- Group 1: Input Processing ---
   /** Preamp gain/filtering knob (A10kΩ pot). Range [0.0, 1.0]. Affects Rpreamp in Stage 1 */
@@ -47,6 +51,8 @@ export interface SchumannPllParams {
   active: boolean;
   /** Anti-aliasing oversampling factor: 1 (off), 8 (8x), or 16 (16x) */
   oversampling: 1 | 8 | 16;
+  /** Voice routing mode: 'authentic' (DAFx24 circuit) or 'legacy_subharmonic' (v1 toggle behavior) */
+  voiceMode?: PllVoiceMode;
 }
 
 export const DEFAULT_PLL_PARAMS: SchumannPllParams = {
@@ -71,10 +77,11 @@ export const DEFAULT_PLL_PARAMS: SchumannPllParams = {
   multiplierLevel: 0.8,
   dividerLevel: 0.75,
   waveShape: 0.5,
-  master: 0.75,
+  master: 0.8,
 
   active: true,
   oversampling: 8,
+  voiceMode: 'authentic',
 };
 
 export interface TelemetryFrame {
@@ -92,4 +99,10 @@ export interface TelemetryFrame {
   vcoFrequencyHz: number;
   isPhaseLocked: boolean;
   finalOutputVoltage: number;
+  feedbackPulse: number;
+  inputFrequencyEstimateHz: number;
+  multiplierFrequencyEstimateHz: number;
+  dividerFrequencyEstimateHz: number;
+  lockConfidence: number;
+  lockState: PllLockState;
 }

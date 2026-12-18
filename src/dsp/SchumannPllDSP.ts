@@ -92,11 +92,15 @@ export class SchumannPllDSP {
   private lf_d: number = 0;
   private lf_alpha_hiz: number = 0;
 
-  // LM660 Wave Shape filter coefficients
+  // LM660 Wave Shape filter coefficients & output gain staging
   private out_alpha: number = 0;
   private out_beta: number = 0;
   private out_cout: number = 0;
   private out_dout: number = 0;
+  private readonly outputHeadroomScale = 0.35;
+  private dcBlockerR: number = 0;
+  private dcPrevIn: number = 0;
+  private dcPrevOut: number = 0;
 
   // VCO parameters
   private vco_R1: number = 10000;
@@ -129,7 +133,7 @@ export class SchumannPllDSP {
   private outFilterX: number = 0;
   private outFilterUPrev: number = 0;
 
-  // Telemetry buffer for UI visualization
+  // Telemetry buffer for UI visualization (mutated in-place to avoid per-sample allocations)
   public latestTelemetry: TelemetryFrame = {
     inputVoltage: 0,
     preampOutVoltage: 0,
@@ -143,13 +147,43 @@ export class SchumannPllDSP {
     vcoInVoltage: 0,
     vcoFrequencyHz: 0,
     isPhaseLocked: false,
-    finalOutputVoltage: 0
+    finalOutputVoltage: 0,
+    feedbackPulse: 0,
+    inputFrequencyEstimateHz: 0,
+    multiplierFrequencyEstimateHz: 0,
+    dividerFrequencyEstimateHz: 0,
+    lockConfidence: 0,
+    lockState: 'no_signal'
   };
 
-  // Lock detection running counters
+  // Diagnostic lock & frequency trackers (purely observational, never affect PLL)
   private lockDetectionWindow: number = 0;
-  private lockTransitions: number = 0;
+  private lockWindowSamples: number = 19200;
+  private pfdActiveSamples: number = 0;
   private phaseLocked: boolean = false;
+  private lockConfidence: number = 0;
+  private lockState: TelemetryFrame['lockState'] = 'no_signal';
+  private lockStreak: number = 0;
+  private acquireWindows: number = 0;
+
+  private sigEdgeSeen: boolean = false;
+  private samplesSinceSigEdge: number = 0;
+  private sigPeriodEst: number = 0;
+  private compEdgeSeen: boolean = false;
+  private samplesSinceCompEdge: number = 0;
+  private compPeriodEst: number = 0;
+  private multEdgeSeen: boolean = false;
+  private samplesSinceMultEdge: number = 0;
+  private multPeriodEst: number = 0;
+  private multVoicePrev: number = 0;
+  private divEdgeSeen: boolean = false;
+  private samplesSinceDivEdge: number = 0;
+  private divPeriodEst: number = 0;
+  private divVoicePrev: number = 0;
+
+  private inputFreqEstHz: number = 0;
+  private multFreqEstHz: number = 0;
+  private divFreqEstHz: number = 0;
 
   constructor(fs: number = 48000, initialParams: Partial<SchumannPllParams> = {}) {
     this.baseFs = fs;
@@ -237,8 +271,12 @@ export class SchumannPllDSP {
     this.vco_R1 = 10000.0 + (1.0 - this.params.lagTime) * 50000.0;
     this.vco_denom = 2.0 * this.vco_C1 * ((this.VCC / 10.0) + 0.6);
     this.multRotary = Math.max(1, Math.min(10, Math.round(this.params.multiplier)));
-    this.divRotary = Math.max(1, Math.min(10, Math.round(this.params.divider)));
+    this.divRotary = Math.max(2, Math.min(10, Math.round(this.params.divider)));
     this.triggerOffset = 0.60 * (2.0 * this.params.trigger - 1.0);
+
+    // 3 Hz 1st-order DC blocker at base sample rate (< 0.02 dB at 41.2 Hz)
+    this.dcBlockerR = Math.exp((-2.0 * Math.PI * 3.0) / this.baseFs);
+    this.lockWindowSamples = Math.max(1, Math.round(0.05 * this.internalFs));
   }
 
   /**
@@ -337,6 +375,55 @@ export class SchumannPllDSP {
 
     this.outFilterX = 0;
     this.outFilterUPrev = 0;
+
+    this.dcPrevIn = 0;
+    this.dcPrevOut = 0;
+    this.prevInputSample = 0;
+
+    this.lockDetectionWindow = 0;
+    this.pfdActiveSamples = 0;
+    this.phaseLocked = false;
+    this.lockConfidence = 0;
+    this.lockState = 'no_signal';
+    this.lockStreak = 0;
+    this.acquireWindows = 0;
+    this.sigEdgeSeen = false;
+    this.samplesSinceSigEdge = 0;
+    this.sigPeriodEst = 0;
+    this.compEdgeSeen = false;
+    this.samplesSinceCompEdge = 0;
+    this.compPeriodEst = 0;
+    this.multEdgeSeen = false;
+    this.samplesSinceMultEdge = 0;
+    this.multPeriodEst = 0;
+    this.multVoicePrev = 0;
+    this.divEdgeSeen = false;
+    this.samplesSinceDivEdge = 0;
+    this.divPeriodEst = 0;
+    this.divVoicePrev = 0;
+    this.inputFreqEstHz = 0;
+    this.multFreqEstHz = 0;
+    this.divFreqEstHz = 0;
+
+    this.latestTelemetry.inputVoltage = 0;
+    this.latestTelemetry.preampOutVoltage = 0;
+    this.latestTelemetry.saturatedVoltage = 0;
+    this.latestTelemetry.sigInDigital = 0;
+    this.latestTelemetry.vcoOutDigital = 0;
+    this.latestTelemetry.multDigital = 0;
+    this.latestTelemetry.divDigital = 0;
+    this.latestTelemetry.pfdVcontrol = 0;
+    this.latestTelemetry.pfdHiZ = true;
+    this.latestTelemetry.vcoInVoltage = 0;
+    this.latestTelemetry.vcoFrequencyHz = 0;
+    this.latestTelemetry.isPhaseLocked = false;
+    this.latestTelemetry.finalOutputVoltage = 0;
+    this.latestTelemetry.feedbackPulse = 0;
+    this.latestTelemetry.inputFrequencyEstimateHz = 0;
+    this.latestTelemetry.multiplierFrequencyEstimateHz = 0;
+    this.latestTelemetry.dividerFrequencyEstimateHz = 0;
+    this.latestTelemetry.lockConfidence = 0;
+    this.latestTelemetry.lockState = 'no_signal';
   }
 
   /**
@@ -351,28 +438,31 @@ export class SchumannPllDSP {
     }
 
     const OVERSAMPLE = this.currentOversamplingFactor;
+    let rawOut = 0;
     if (OVERSAMPLE === 1) {
-      const out = this.processCoreSample(u);
-      this.prevInputSample = u;
-      return out;
-    }
+      rawOut = this.processCoreSample(u);
+    } else {
+      const uPrev = this.prevInputSample;
+      const uDiff = u - uPrev;
 
-    let finalDecimatedOut = 0;
-    const uPrev = this.prevInputSample;
-    const uDiff = u - uPrev;
+      for (let k = 1; k <= OVERSAMPLE; k++) {
+        const interpolatedIn = uPrev + uDiff * (k / OVERSAMPLE);
+        const subOut = this.processCoreSample(interpolatedIn);
+        const filtered = this.antiAliasFilter.process(subOut);
 
-    for (let k = 1; k <= OVERSAMPLE; k++) {
-      const interpolatedIn = uPrev + uDiff * (k / OVERSAMPLE);
-      const subOut = this.processCoreSample(interpolatedIn);
-      const filtered = this.antiAliasFilter.process(subOut);
-
-      if (k === OVERSAMPLE) {
-        finalDecimatedOut = filtered;
+        if (k === OVERSAMPLE) {
+          rawOut = filtered;
+        }
       }
     }
 
     this.prevInputSample = u;
-    return finalDecimatedOut;
+    const dcBlocked = rawOut - this.dcPrevIn + this.dcBlockerR * this.dcPrevOut;
+    this.dcPrevIn = rawOut;
+    this.dcPrevOut = dcBlocked;
+    const finalOut = Math.max(-1.0, Math.min(1.0, dcBlocked));
+    this.latestTelemetry.finalOutputVoltage = finalOut;
+    return finalOut;
   }
 
   /**
@@ -491,31 +581,31 @@ export class SchumannPllDSP {
       if (this.multTimer >= pulseWidth) this.multOutputState = 0;
     }
 
-    // 9. Divider 4017 Counter (Algorithm 4)
+    // 9. Divider 4017 Counter (Algorithm 4 — CD4017 Q0 1-VCO-cycle pulse every divRotary cycles)
     if (vcoRising) {
       this.divPulseCount++;
-      if (this.divOutputState === 1) this.divOutputState = 0;
+      if (this.divOutputState === 1) {
+        this.divOutputState = 0;
+      }
+      if (this.divPulseCount === 1) {
+        this.divOutputState = 1;
+      }
       if (this.divPulseCount >= this.divRotary) {
         this.divPulseCount = 0;
-        this.divOutputState = 1;
-        this.divAudioToggle = this.divAudioToggle === 1 ? 0 : 1;
+        this.divAudioToggle = this.divAudioToggle === 1 ? 0 : 1; // legacy_subharmonic only
       }
     }
 
-    // 10. Lock telemetry
-    this.lockDetectionWindow++;
-    if (this.Qup === 1 || this.Qdown === 1) this.lockTransitions++;
-    if (this.lockDetectionWindow >= 256 * this.currentOversamplingFactor) {
-      this.phaseLocked = this.lockTransitions <= 16 * this.currentOversamplingFactor;
-      this.lockDetectionWindow = 0;
-      this.lockTransitions = 0;
-    }
-
-    // 11. Analog Output Processing (Section 5)
+    // 10. Analog Output Processing (Section 5)
+    const isLegacy = this.params.voiceMode === 'legacy_subharmonic';
     const sSq = (sigIn > 0 ? 1.0 : -1.0);
-    const multVoiceRaw = (this.multRotary === 1 ? (this.vcoOut > 0 ? 1.0 : -1.0) : (this.multAudioToggle > 0 ? 1.0 : -1.0));
+    const multVoiceRaw = isLegacy
+      ? (this.multRotary === 1 ? (this.vcoOut > 0 ? 1.0 : -1.0) : (this.multAudioToggle > 0 ? 1.0 : -1.0))
+      : (this.vcoOut > 0 ? -1.0 : 1.0);
     const sMult = multVoiceRaw * this.params.multiplierPhase;
-    const divVoiceRaw = (this.divAudioToggle > 0 ? 1.0 : -1.0);
+    const divVoiceRaw = isLegacy
+      ? (this.divAudioToggle > 0 ? 1.0 : -1.0)
+      : (this.divOutputState > 0 ? -1.0 : 1.0);
     const sDiv = divVoiceRaw * this.params.dividerPhase;
 
     const vSumRaw =
@@ -523,7 +613,7 @@ export class SchumannPllDSP {
       this.params.multiplierLevel * sMult +
       this.params.dividerLevel * sDiv;
 
-    // LM660 clipping
+    // LM660 clipping (asymmetric single-supply saturation preserved)
     const vSumShifted = vSumRaw + 1.2;
     const vSumClipped = Math.max(0.0, Math.min(3.5, vSumShifted)) - 1.2;
 
@@ -533,23 +623,150 @@ export class SchumannPllDSP {
     this.outFilterX = this.out_alpha * this.outFilterX + this.out_beta * uSumOut;
     const filterOut = this.out_cout * this.outFilterX + this.out_dout * vSumClipped;
 
-    const y = filterOut * this.params.master * 0.8;
+    const y = filterOut * this.params.master * this.outputHeadroomScale;
 
-    this.latestTelemetry = {
-      inputVoltage: Vin,
-      preampOutVoltage: out2,
-      saturatedVoltage: voutComp,
-      sigInDigital: sigIn,
-      vcoOutDigital: this.vcoOut,
-      multDigital: multVoiceRaw,
-      divDigital: divVoiceRaw,
-      pfdVcontrol: this.pfdVcontrol,
-      pfdHiZ: this.pfdHiZ,
-      vcoInVoltage: this.vcoIn,
-      vcoFrequencyHz: this.vcoFreqHz,
-      isPhaseLocked: this.phaseLocked,
-      finalOutputVoltage: y
-    };
+    // 11. Diagnostic Lock & Frequency Estimation (zero allocation, purely observational)
+    this.samplesSinceSigEdge++;
+    this.samplesSinceCompEdge++;
+    this.samplesSinceMultEdge++;
+    this.samplesSinceDivEdge++;
+
+    if (sigRising) {
+      if (this.sigEdgeSeen && this.samplesSinceSigEdge > 0) {
+        this.sigPeriodEst = this.sigPeriodEst <= 0
+          ? this.samplesSinceSigEdge
+          : 0.75 * this.sigPeriodEst + 0.25 * this.samplesSinceSigEdge;
+      }
+      this.sigEdgeSeen = true;
+      this.samplesSinceSigEdge = 0;
+    }
+
+    if (compRising) {
+      if (this.compEdgeSeen && this.samplesSinceCompEdge > 0) {
+        this.compPeriodEst = this.compPeriodEst <= 0
+          ? this.samplesSinceCompEdge
+          : 0.75 * this.compPeriodEst + 0.25 * this.samplesSinceCompEdge;
+      }
+      this.compEdgeSeen = true;
+      this.samplesSinceCompEdge = 0;
+    }
+
+    if (multVoiceRaw > 0 && this.multVoicePrev <= 0) {
+      if (this.multEdgeSeen && this.samplesSinceMultEdge > 0) {
+        this.multPeriodEst = this.multPeriodEst <= 0
+          ? this.samplesSinceMultEdge
+          : 0.75 * this.multPeriodEst + 0.25 * this.samplesSinceMultEdge;
+      }
+      this.multEdgeSeen = true;
+      this.samplesSinceMultEdge = 0;
+    }
+    this.multVoicePrev = multVoiceRaw;
+
+    if (divVoiceRaw > 0 && this.divVoicePrev <= 0) {
+      if (this.divEdgeSeen && this.samplesSinceDivEdge > 0) {
+        this.divPeriodEst = this.divPeriodEst <= 0
+          ? this.samplesSinceDivEdge
+          : 0.75 * this.divPeriodEst + 0.25 * this.samplesSinceDivEdge;
+      }
+      this.divEdgeSeen = true;
+      this.samplesSinceDivEdge = 0;
+    }
+    this.divVoicePrev = divVoiceRaw;
+
+    if (this.Qup === 1 || this.Qdown === 1) {
+      this.pfdActiveSamples++;
+    }
+
+    this.lockDetectionWindow++;
+    if (this.lockDetectionWindow >= this.lockWindowSamples) {
+      const sigTimeout = 0.15 * this.internalFs;
+      if (this.samplesSinceSigEdge > sigTimeout || this.sigPeriodEst <= 0) {
+        this.lockState = 'no_signal';
+        this.phaseLocked = false;
+        this.lockConfidence = 0;
+        this.lockStreak = 0;
+        this.acquireWindows = 0;
+        this.sigEdgeSeen = false;
+        this.sigPeriodEst = 0;
+        this.inputFreqEstHz = 0;
+        this.multFreqEstHz = 0;
+        this.divFreqEstHz = 0;
+      } else {
+        this.inputFreqEstHz = this.internalFs / this.sigPeriodEst;
+        const compFreqEstHz =
+          this.compPeriodEst > 0 && this.samplesSinceCompEdge <= sigTimeout
+            ? this.internalFs / this.compPeriodEst
+            : 0;
+        this.multFreqEstHz =
+          this.multPeriodEst > 0 && this.samplesSinceMultEdge <= sigTimeout
+            ? this.internalFs / this.multPeriodEst
+            : 0;
+        this.divFreqEstHz =
+          this.divPeriodEst > 0 && this.samplesSinceDivEdge <= 0.30 * this.internalFs
+            ? this.internalFs / this.divPeriodEst
+            : 0;
+
+        const relErr =
+          compFreqEstHz > 0
+            ? Math.abs(this.inputFreqEstHz - compFreqEstHz) / this.inputFreqEstHz
+            : 1.0;
+        const pfdRatio = this.pfdActiveSamples / this.lockDetectionWindow;
+        const freqConf = Math.max(0, Math.min(1, 1.0 - relErr / 0.05));
+        const pfdConf = Math.max(0, Math.min(1, 1.0 - pfdRatio / 0.6));
+        this.lockConfidence = 0.75 * freqConf + 0.25 * pfdConf;
+
+        if (this.phaseLocked) {
+          if (relErr < 0.05) {
+            this.lockState = 'locked';
+          } else {
+            this.phaseLocked = false;
+            this.lockStreak = 0;
+            this.acquireWindows = 1;
+            this.lockState = 'unlocked';
+          }
+        } else {
+          if (relErr < 0.025) {
+            this.lockStreak++;
+            if (this.lockStreak >= 2) {
+              this.phaseLocked = true;
+              this.lockState = 'locked';
+            } else {
+              this.acquireWindows++;
+              this.lockState = 'acquiring';
+            }
+          } else {
+            this.lockStreak = 0;
+            this.acquireWindows++;
+            this.lockState = this.acquireWindows <= 10 ? 'acquiring' : 'unlocked';
+          }
+        }
+      }
+
+      this.lockDetectionWindow = 0;
+      this.pfdActiveSamples = 0;
+    }
+
+    // Mutate latestTelemetry in-place (zero object allocation)
+    const tel = this.latestTelemetry;
+    tel.inputVoltage = Vin;
+    tel.preampOutVoltage = out2;
+    tel.saturatedVoltage = voutComp;
+    tel.sigInDigital = sigIn > 0 ? 1 : 0;
+    tel.vcoOutDigital = this.vcoOut;
+    tel.multDigital = multVoiceRaw;
+    tel.divDigital = divVoiceRaw;
+    tel.pfdVcontrol = this.pfdVcontrol;
+    tel.pfdHiZ = this.pfdHiZ;
+    tel.vcoInVoltage = this.vcoIn;
+    tel.vcoFrequencyHz = this.vcoFreqHz;
+    tel.isPhaseLocked = this.phaseLocked;
+    tel.finalOutputVoltage = y;
+    tel.feedbackPulse = this.multOutputState;
+    tel.inputFrequencyEstimateHz = this.inputFreqEstHz;
+    tel.multiplierFrequencyEstimateHz = this.multFreqEstHz;
+    tel.dividerFrequencyEstimateHz = this.divFreqEstHz;
+    tel.lockConfidence = this.lockConfidence;
+    tel.lockState = this.lockState;
 
     return y;
   }
