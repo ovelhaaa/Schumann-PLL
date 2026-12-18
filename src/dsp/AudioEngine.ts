@@ -39,6 +39,7 @@ export class AudioEngine {
 
   private isRunning: boolean = false;
   private currentSource: SignalSourceType = 'dafx_200hz';
+  private inputGain: number = 1.0;
   private inputGainNode: GainNode | null = null;
   private masterGainNode: GainNode | null = null;
 
@@ -183,6 +184,10 @@ export class AudioEngine {
             type: 'SET_SOURCE',
             source: this.currentSource,
           });
+          this.workletNode.port.postMessage({
+            type: 'SET_GAIN',
+            gain: this.inputGain,
+          });
 
           workletLoaded = true;
         } catch (workletErr) {
@@ -204,12 +209,12 @@ export class AudioEngine {
           }
 
           const len = input.length;
-          const gainVal = this.inputGainNode ? this.inputGainNode.gain.value : 1.0;
+          const gainVal = this.inputGain;
 
           for (let i = 0; i < len; i++) {
             const inSample = input[i] * gainVal;
             const outSample = this.dsp.processSample(inSample);
-            output[i] = Math.max(-1.0, Math.min(1.0, outSample));
+            output[i] = outSample;
 
             this.inputWaveBuffer[this.ringIndex] = inSample;
             this.outputWaveBuffer[this.ringIndex] = outSample;
@@ -315,15 +320,22 @@ export class AudioEngine {
   }
 
   public setInputGain(val: number) {
+    const safeGain = Number.isFinite(val) ? Math.max(0, val) : 1.0;
+    this.inputGain = safeGain;
+    // Keep inputGainNode at unity (1.0) so gain is applied exactly once inside the DSP processor
     if (this.inputGainNode && this.ctx) {
-      this.inputGainNode.gain.setValueAtTime(val, this.ctx.currentTime);
+      this.inputGainNode.gain.setValueAtTime(1.0, this.ctx.currentTime);
     }
     if (this.workletNode) {
       this.workletNode.port.postMessage({
         type: 'SET_GAIN',
-        gain: val,
+        gain: safeGain,
       });
     }
+  }
+
+  public getInputGain(): number {
+    return this.inputGain;
   }
 
   public async setSource(source: SignalSourceType, fileBuffer?: AudioBuffer): Promise<void> {
